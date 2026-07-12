@@ -1,0 +1,1354 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddPlatformActionNoteInput {
+  action_item_id: String!
+  note: String!
+}
+
+type AdminApplication {
+  admin_notes: String
+  amount_paid_kes: String!
+  applicant_kind: String!
+  application_number: String
+  assigned_at: DateTime
+  assigned_to: String
+  branch_id: String
+  branch_prefill_id: String
+  campaign: String
+  course_id: String
+  fee_kes: String
+  full_name: String
+  id: String!
+  landing_url: String
+  phone: String
+  product_type: String!
+  referral_code: String
+  source: String
+  status: String!
+  submitted_at: DateTime
+}
+
+input ApplicationContactInput {
+  email: String
+  full_name: String!
+  phone: String!
+  relationship: String!
+  town: String!
+}
+
+type ApplicationMutationResult {
+  admin_notes: String
+  assigned_to: String
+  converted_enrollment_id: String
+  converted_student_id: String
+  id: String!
+  status: String
+}
+
+type ApplicationView {
+  amount_paid_kes: String!
+  applicant_kind: String!
+  application_number: String
+  email_status: String!
+  fee_kes: String
+  id: String!
+  minimum_required_kes: String
+  product_type: String!
+  status: String!
+  submitted_at: DateTime
+}
+
+input ApproveInstructorCommissionInput {
+  instructor_id: String!
+  period: String!
+  revenue_snapshot_kes: String
+}
+
+input AssignApplicationInput {
+  admin_notes: String
+  assigned_to: String
+  id: String!
+}
+
+input AssignPlatformActionInput {
+  action_item_id: String!
+  assigned_platform_user_id: String
+  expected_version: Int!
+  reason: String
+}
+
+type AuthMessage {
+  message: String!
+  success: Boolean!
+}
+
+type Branch {
+  code: String!
+  county: String
+  id: String!
+  name: String!
+  town: String
+}
+
+type BranchCollections {
+  branch_id: String!
+  expenses_mtd_kes: String!
+  mtd_kes: String!
+  name: String!
+  today_kes: String!
+  trend: String!
+}
+
+input CancelLessonInput {
+  id: String!
+  reason: String
+}
+
+input CancelPlatformActionInput {
+  action_item_id: String!
+  expected_version: Int!
+  reason: String!
+}
+
+type CatalogueFull {
+  courses: [CourseDetail!]!
+  driving_categories: [DrivingCategoryDetail!]!
+  product_categories: [ProductCategory!]!
+  study_modes: [StudyModeDetail!]!
+}
+
+type CollectionsSummary {
+  by_branch: [BranchCollections!]!
+  month_to_date_kes: String!
+  new_enrolments_yesterday: Int!
+  today_total_kes: String!
+  yesterday_total_kes: String!
+}
+
+type CompanyLookup {
+  id: String!
+  name: String!
+}
+
+input ConfirmAttendanceInput {
+  id: String!
+}
+
+input ConvertApplicationInput {
+  branch_id: String
+  course_id: String
+  id: String!
+}
+
+type Course {
+  default_fee_kes: String!
+  id: String!
+  is_active: Boolean!
+  name: String!
+  required_practical_hours: Float!
+}
+
+type CourseDetail {
+  category_code: String
+  default_fee_kes: String!
+  duration_days: Int
+  external_code: String
+  id: String!
+  is_active: Boolean!
+  minimum_deposit_percent: String
+  name: String!
+  ntsa_class: String
+  required_practical_hours: Float!
+  required_theory_hours: Float!
+  stage_code: String
+}
+
+input CreateApplicationInput {
+  address_box: String
+  address_code: String
+  address_town: String
+  applicant_kind: String = "individual"
+  branch_id: String
+  company_name: String
+  contacts: [ApplicationContactInput!]
+  county: String
+  course_id: String
+  current_stage: String
+  date_of_birth: String
+  disability_description: String
+  driving_category_id: String
+  driving_stage_id: String
+  email: String
+  full_name: String!
+  gender: String
+  impaired: Boolean
+  kra_pin: String
+  national_id: String
+  nationality: String
+  other_names: String
+  passport_no: String
+  payment_phone: String
+  phone: String
+  previous_driving: Boolean
+  previous_driving_description: String
+  product_type: String!
+  study_mode_id: String
+  surname: String
+  years_of_experience: Int
+}
+
+input CreateCourseInput {
+  default_fee_kes: String!
+  duration_days: Float
+  external_code: String
+  minimum_deposit_percent: String
+  name: String!
+  ntsa_class: String
+  required_practical_hours: Float
+  required_theory_hours: Float
+}
+
+input CreateDrivingCategoryInput {
+  code: String!
+  course_id: String
+  name: String!
+  sort_order: Float
+}
+
+input CreateDrivingStageInput {
+  age_limit_years: Float
+  code: String!
+  default_fee_kes: String
+  driving_category_id: String!
+  extra_charges_kes: String
+  name: String!
+  prerequisite_stage_code: String
+  required_experience_years: Float
+  sort_order: Float
+}
+
+input CreateEnquiryInput {
+  branch_id: String
+  email: String!
+  full_name: String!
+  location: String!
+  phone: String!
+  product_category_id: String
+  product_type: String!
+  query_text: String!
+}
+
+input CreateInstructorInput {
+  branch_id: String
+  email: String
+  full_name: String!
+  national_id: String
+  ntsa_badge_expiry: String
+  ntsa_badge_number: String
+  phone: String!
+  staff_user_id: String
+}
+
+input CreateLeadInput {
+  branch_id: String
+  channel: String
+  consent_marketing: Boolean
+  full_name: String
+  phone: String!
+  source_detail: String
+}
+
+input CreateLessonInput {
+  enrollment_id: String!
+  instructor_id: String
+  lesson_type: String
+  scheduled_end: String!
+  scheduled_start: String!
+  vehicle_id: String
+}
+
+input CreatePlanInput {
+  code: String!
+  features: String
+  included_sms: Int!
+  max_branches: Int
+  max_instructors: Int
+  max_storage_mb: Int
+  max_students: Int
+  max_users: Int
+  max_vehicles: Int
+  name: String!
+  price_kes_monthly: String!
+}
+
+input CreatePlatformActionInput {
+  affected_capabilities: [String!]
+  assigned_platform_user_id: String
+  category: String!
+  description: String!
+  organization_id: String!
+  severity: String
+  source_type: String!
+  title: String!
+}
+
+input CreatePlatformUserInput {
+  email: String!
+  full_name: String!
+  password: String!
+  phone: String
+  role: String!
+}
+
+input CreateProductCategoryInput {
+  code: String!
+  name: String!
+  product_type: String
+  sort_order: Float
+}
+
+input CreateStudentInput {
+  branch_id: String!
+  course_id: String!
+  discount_kes: String
+  emergency_name: String
+  emergency_phone: String
+  full_name: String!
+  installment_count: Float
+  kra_pin: String
+  national_id: String
+  payers: [StudentPayerInput!]
+  phone: String!
+  registration_request_id: String
+}
+
+input CreateStudyModeInput {
+  code: String!
+  name: String!
+  sort_order: Float
+}
+
+input CreateVehicleInput {
+  branch_id: String
+  inspection_expiry: String
+  insurance_expiry: String
+  make: String
+  model: String
+  registration_number: String!
+  transmission: String
+  year: Float
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DebtorReminderResult {
+  message: String!
+  success: Boolean!
+}
+
+type DrivingCategoryDetail {
+  code: String!
+  course_id: String
+  id: String!
+  is_active: Boolean!
+  name: String!
+  sort_order: Int!
+  stages: [DrivingStageDetail!]!
+}
+
+type DrivingCategoryLookup {
+  code: String!
+  id: String!
+  name: String!
+  stages: [DrivingStageLookup!]!
+}
+
+type DrivingStageDetail {
+  age_limit_years: Int
+  code: String!
+  default_fee_kes: String
+  extra_charges_kes: String!
+  id: String!
+  is_active: Boolean!
+  name: String!
+  prerequisite_stage_code: String
+  required_experience_years: Int
+  sort_order: Int!
+}
+
+type DrivingStageLookup {
+  age_limit_years: Int
+  code: String!
+  default_fee_kes: String
+  extra_charges_kes: String!
+  id: String!
+  name: String!
+  prerequisite_stage_code: String
+  required_experience_years: Int
+}
+
+type EnquiryResult {
+  email_status: String!
+  enquiry_number: String
+  id: String!
+  status: String!
+}
+
+input ExtractIdDocumentInput {
+  image_base64: String!
+  mime_type: String!
+}
+
+type ExtractedIdDocument {
+  full_name: String
+  kra_pin: String
+  national_id: String
+}
+
+input InitiateStkInput {
+  account_reference: String
+  amount_kes: String!
+  branch_id: String
+  enrollment_id: String
+  phone: String!
+  public_application_id: String
+}
+
+type Installment {
+  amount_due_kes: String!
+  amount_paid_kes: String!
+  due_date: String!
+  sequence_no: Int!
+  status: String!
+}
+
+type Instructor {
+  branch_id: String
+  full_name: String!
+  id: String!
+  is_active: Boolean!
+  ntsa_badge_expiry: String
+  pass_rate: Float
+  phone: String!
+  punctuality: Float
+  revenue_kes: String
+  staff_user_id: String
+}
+
+type InstructorCommissionApproval {
+  approved_at: DateTime!
+  approved_by: String!
+  id: String!
+  instructor_id: String!
+  period: String!
+  revenue_snapshot_kes: String!
+}
+
+type Lead {
+  age_hours: Int!
+  channel: String!
+  consent_marketing: Boolean!
+  full_name: String!
+  id: String!
+  last_contacted_at: DateTime
+  phone: String!
+  source_detail: String
+  status: String!
+}
+
+type LeadMutationResult {
+  id: String!
+  status: String!
+}
+
+type LessonMutationResult {
+  id: String!
+  status: String!
+}
+
+type LessonRow {
+  attendance: String!
+  end: String!
+  id: String!
+  instructor: String
+  instructor_id: String
+  start: String!
+  status: String!
+  student: String
+  type: String!
+  vehicle: String
+  vehicle_id: String
+}
+
+input LogoutInput {
+  refreshToken: String
+}
+
+type ManualPaymentResult {
+  enrollment_status: String!
+  id: String!
+  success: Boolean!
+}
+
+type MpesaProviderConfig {
+  callback_url: String
+  consumer_key_masked: String
+  consumer_secret_masked: String
+  credentials_configured: Boolean!
+  environment: String!
+  is_active: Boolean!
+  passkey_masked: String
+  shortcode: String
+}
+
+type Mutation {
+  acknowledgePlatformAction(input: PlatformActionTransitionInput!): PlatformActionItem!
+  addPlatformActionNote(input: AddPlatformActionNoteInput!): PlatformActionEvent!
+  approveInstructorCommission(input: ApproveInstructorCommissionInput!): InstructorCommissionApproval!
+  archivePlan(id: String!): PlatformPlan!
+  assignApplication(input: AssignApplicationInput!): ApplicationMutationResult!
+  assignPlatformAction(input: AssignPlatformActionInput!): PlatformActionItem!
+  cancelLesson(input: CancelLessonInput!): LessonMutationResult!
+  cancelPlatformAction(input: CancelPlatformActionInput!): PlatformActionItem!
+  changeTenantPlan(input: PlatformChangePlanInput!): TenantSubscriptionSummary!
+  completeLesson(input: UpdateLessonStatusInput!): LessonMutationResult!
+  confirmAttendance(input: ConfirmAttendanceInput!): LessonMutationResult!
+  convertApplicationToStudent(input: ConvertApplicationInput!): ApplicationMutationResult!
+  createApplication(input: CreateApplicationInput!): ApplicationView!
+  createCourse(input: CreateCourseInput!): CourseDetail!
+  createDrivingCategory(input: CreateDrivingCategoryInput!): DrivingCategoryDetail!
+  createDrivingStage(input: CreateDrivingStageInput!): DrivingStageDetail!
+  createEnquiry(input: CreateEnquiryInput!): EnquiryResult!
+  createInstructor(input: CreateInstructorInput!): Instructor!
+  createLead(input: CreateLeadInput!): LeadMutationResult!
+  createLesson(input: CreateLessonInput!): LessonMutationResult!
+  createPlan(input: CreatePlanInput!): PlatformPlan!
+  createPlatformAction(input: CreatePlatformActionInput!): PlatformActionItem!
+  createPlatformUser(input: CreatePlatformUserInput!): PlatformUserListItem!
+  createProductCategory(input: CreateProductCategoryInput!): ProductCategory!
+  createStudent(input: CreateStudentInput!): StudentSummary!
+  createStudyMode(input: CreateStudyModeInput!): StudyModeDetail!
+  createVehicle(input: CreateVehicleInput!): Vehicle!
+  escalatePlatformAction(input: PlatformActionTransitionInput!): PlatformActionItem!
+  extractIdDocument(input: ExtractIdDocumentInput!): ExtractedIdDocument!
+  initializeStarterCatalogue: [Course!]!
+  initiateStk(input: InitiateStkInput!): StkInitiateResult!
+  login(input: StaffLoginInput!): StaffAuthPayload!
+  logout(input: LogoutInput): AuthMessage!
+  markLessonNoShow(input: CancelLessonInput!): LessonMutationResult!
+  platformLogin(input: PlatformLoginInput!): PlatformAuthPayload!
+  platformLogout(input: PlatformLogoutInput): PlatformAuthMessage!
+  platformRefresh(input: PlatformRefreshInput!): PlatformAuthPayload!
+  platformSetSubscriptionStatus(organizationId: String!, reason: String!, status: String!): TenantSubscriptionSummary!
+  reconcilePlatformActions(batch_size: Int = 100, cursor: String): PlatformActionReconcileResult!
+  reconcilePlatformTenantActions(organization_id: String!): PlatformActionReconcileResult!
+  recordManualPayment(input: RecordManualPaymentInput!): ManualPaymentResult!
+  refresh(input: RefreshInput!): StaffAuthPayload!
+  reopenPlatformAction(input: PlatformActionTransitionInput!): PlatformActionItem!
+  requestPasswordReset(input: RequestPasswordResetInput!): AuthMessage!
+  rescheduleLesson(input: RescheduleLessonInput!): LessonMutationResult!
+  resetPassword(input: ResetPasswordInput!): AuthMessage!
+  resolvePlatformAction(input: ResolvePlatformActionInput!): PlatformActionItem!
+  restrictTenantAccess(input: PlatformActionWithReasonInput!): TenantSubscriptionSummary!
+  sendDebtorReminder(input: SendDebtorReminderInput!): DebtorReminderResult!
+  snoozePlatformAction(input: SnoozePlatformActionInput!): PlatformActionItem!
+  startLesson(input: UpdateLessonStatusInput!): LessonMutationResult!
+  startPlatformAction(input: PlatformActionTransitionInput!): PlatformActionItem!
+  suspendTenant(input: PlatformActionWithReasonInput!): TenantRow!
+  unrestrictTenantAccess(input: PlatformActionWithReasonInput!): TenantSubscriptionSummary!
+  unsuspendTenant(input: PlatformActionWithReasonInput!): TenantRow!
+  updateApplicationStatus(input: UpdateApplicationStatusInput!): ApplicationMutationResult!
+  updateBranch(input: UpdateBranchInput!): Branch!
+  updateCourse(input: UpdateCourseInput!): CourseDetail!
+  updateDrivingCategory(input: UpdateDrivingCategoryInput!): DrivingCategoryDetail!
+  updateDrivingStage(input: UpdateDrivingStageInput!): DrivingStageDetail!
+  updateInstructor(input: UpdateInstructorInput!): Instructor!
+  updateLeadStatus(input: UpdateLeadStatusInput!): LeadMutationResult!
+  updateMpesaProviderConfig(input: UpdateMpesaConfigInput!): MpesaProviderConfig!
+  updatePlan(input: UpdatePlanInput!): PlatformPlan!
+  updateProductCategory(input: UpdateProductCategoryInput!): ProductCategory!
+  updateStudyMode(input: UpdateStudyModeInput!): StudyModeDetail!
+  updateTenantProfile(input: UpdateTenantProfileInput!): TenantProfile!
+  updateTenantPublishing(input: UpdateTenantPublishingInput!): TenantProfile!
+  updateVehicle(input: UpdateVehicleInput!): Vehicle!
+}
+
+type PlatformActionEvent {
+  action_item_id: String!
+  actor_id: String
+  actor_type: String!
+  created_at: DateTime!
+  event_type: String!
+  from_status: String
+  id: String!
+  note: String
+  organization_id: String!
+  to_status: String
+}
+
+type PlatformActionEventPage {
+  items: [PlatformActionEvent!]!
+  page: Int!
+  page_size: Int!
+  total: Int!
+  total_pages: Int!
+}
+
+input PlatformActionFilterInput {
+  affected_capabilities: [String!]
+  assigned_platform_user_id: String
+  assignment: String
+  categories: [String!]
+  created_after: String
+  due_before: String
+  organization_id: String
+  overdue_only: Boolean
+  page: Float = 1
+  page_size: Float = 25
+  search: String
+  severities: [String!]
+  sort: String
+  source_types: [String!]
+  statuses: [String!]
+  updated_after: String
+}
+
+type PlatformActionItem {
+  acknowledged_at: DateTime
+  affected_capabilities: [String!]!
+  assigned_platform_user_id: String
+  assigned_user: PlatformUserRef
+  cancellation_reason: String
+  cancelled_at: DateTime
+  cancelled_by_platform_user_id: String
+  category: String!
+  created_at: DateTime!
+  created_by_platform_user_id: String
+  deduplication_key: String
+  description: String!
+  due_at: DateTime
+  escalated_at: DateTime
+  id: String!
+  last_detected_at: DateTime
+  occurrence_count: Int!
+  organization: PlatformOrgRef
+  organization_id: String!
+  remediation_instructions: String
+  remediation_type: String
+  remediation_url: String
+  resolution_code: String
+  resolution_note: String
+  resolved_at: DateTime
+  resolved_by_platform_user_id: String
+  severity: String!
+  snoozed_until: DateTime
+  source_entity_id: String
+  source_entity_type: String
+  source_key: String
+  source_type: String!
+  started_at: DateTime
+  status: String!
+  title: String!
+  updated_at: DateTime!
+  version: Int!
+}
+
+type PlatformActionPage {
+  items: [PlatformActionItem!]!
+  page: Int!
+  page_size: Int!
+  total: Int!
+  total_pages: Int!
+}
+
+type PlatformActionReconcileResult {
+  created: Int!
+  failed: Int!
+  resolved: Int!
+  unchanged: Int!
+  updated: Int!
+}
+
+type PlatformActionSummary {
+  acknowledged: Int!
+  critical_open: Int!
+  due_today: Int!
+  generated_at: DateTime!
+  high_open: Int!
+  in_progress: Int!
+  open_total: Int!
+  overdue: Int!
+  resolved_today: Int!
+  snoozed: Int!
+  unassigned: Int!
+}
+
+input PlatformActionSummaryFilterInput {
+  assigned_platform_user_id: String
+  categories: [String!]
+  organization_id: String
+  severities: [String!]
+  statuses: [String!]
+}
+
+input PlatformActionTransitionInput {
+  action_item_id: String!
+  expected_version: Int!
+  reason: String
+}
+
+input PlatformActionWithReasonInput {
+  organization_id: String!
+  reason: String!
+}
+
+type PlatformAuditLogEntry {
+  action: String!
+  actor: PlatformUser
+  created_at: DateTime!
+  id: String!
+  organization_id: String
+  reason: String
+  request_ip: String
+  target_id: String
+  target_type: String!
+  user_agent: String
+}
+
+input PlatformAuditLogFilterInput {
+  action: String
+  actor_id: String
+  organization_id: String
+  page: Float = 1
+  page_size: Float = 25
+  target_type: String
+}
+
+type PlatformAuditLogResult {
+  items: [PlatformAuditLogEntry!]!
+  page: Int!
+  pageSize: Int!
+  total: Int!
+  totalPages: Int!
+}
+
+type PlatformAuthMessage {
+  message: String!
+  success: Boolean!
+}
+
+type PlatformAuthPayload {
+  access_token: String!
+  expires_in: Int!
+  refresh_token: String!
+  token_type: String!
+  user: PlatformUser!
+}
+
+input PlatformChangePlanInput {
+  organization_id: String!
+  plan_id: String!
+  reason: String!
+}
+
+input PlatformLoginInput {
+  email: String!
+  password: String!
+}
+
+input PlatformLogoutInput {
+  refreshToken: String
+}
+
+type PlatformOrgRef {
+  id: String!
+  name: String!
+}
+
+type PlatformOverviewStats {
+  active_tenants: Int!
+  cancelled_tenants: Int!
+  onboarding_incomplete: Int!
+  past_due_tenants: Int!
+  restricted_tenants: Int!
+  suspended_tenants: Int!
+  tenants_this_week: Int!
+  tenants_without_owner: Int!
+  total_tenants: Int!
+  trialing_tenants: Int!
+}
+
+type PlatformPlan {
+  code: String!
+  id: String!
+  included_sms: Int!
+  is_active: Boolean!
+  max_branches: Int
+  max_instructors: Int
+  max_storage_mb: Int
+  max_students: Int
+  max_users: Int
+  max_vehicles: Int
+  name: String!
+  price_kes_monthly: String!
+}
+
+input PlatformRefreshInput {
+  refreshToken: String!
+}
+
+input PlatformTenantFilterInput {
+  access_restricted: Boolean
+  onboarding_status: String
+  page: Float = 1
+  page_size: Float = 25
+  plan: String
+  search: String
+  status: String
+  subscription_status: String
+}
+
+type PlatformUsageRecord {
+  billed: Boolean!
+  id: String!
+  metric: String!
+  occurred_at: DateTime!
+  organization_id: String!
+  quantity: Int!
+  unit_cost_kes: String!
+}
+
+type PlatformUser {
+  created_at: DateTime!
+  email: String!
+  full_name: String!
+  id: String!
+  last_login_at: DateTime
+  phone: String
+  role: String!
+  status: String!
+}
+
+type PlatformUserListItem {
+  created_at: DateTime!
+  email: String!
+  full_name: String!
+  id: String!
+  last_login_at: DateTime
+  phone: String
+  role: String!
+  status: String!
+}
+
+type PlatformUserRef {
+  email: String!
+  full_name: String!
+  id: String!
+}
+
+type ProductCategory {
+  code: String!
+  id: String!
+  is_active: Boolean!
+  name: String!
+  product_type: String
+  sort_order: Int!
+}
+
+type ProductCategoryLookup {
+  code: String!
+  id: String!
+  name: String!
+  product_type: String
+}
+
+type PublicLookups {
+  branches: [Branch!]!
+  companies: [CompanyLookup!]!
+  counties: [ReferenceOption!]!
+  driving_categories: [DrivingCategoryLookup!]!
+  marketing_sources: [ReferenceOption!]!
+  nationalities: [ReferenceOption!]!
+  product_categories: [ProductCategoryLookup!]!
+  study_modes: [StudyModeLookup!]!
+}
+
+type Query {
+  adminApplications: [AdminApplication!]!
+  application(id: String!): ApplicationView!
+  applicationAssignees: [StaffUser!]!
+  branches: [Branch!]!
+  catalogueFull: CatalogueFull!
+  collections: CollectionsSummary!
+  courses: [Course!]!
+  instructorCommissionApprovals(period: String!): [InstructorCommissionApproval!]!
+  instructors: [Instructor!]!
+  leads(status: String): [Lead!]!
+  me: StaffUser!
+  mpesaProviderConfig: MpesaProviderConfig!
+  myTodaySchedule: [LessonRow!]!
+  platformAction(id: String!): PlatformActionItem!
+  platformActionAssignees: [PlatformUserRef!]!
+  platformActionEvents(action_item_id: String!, page: Int = 1, page_size: Int = 25): PlatformActionEventPage!
+  platformActionSummary(filter: PlatformActionSummaryFilterInput): PlatformActionSummary!
+  platformActions(filter: PlatformActionFilterInput): PlatformActionPage!
+  platformAuditLogs(filter: PlatformAuditLogFilterInput): PlatformAuditLogResult!
+  platformMe: PlatformUser!
+  platformOverview: PlatformOverviewStats!
+  platformPlans: [PlatformPlan!]!
+  platformTenant(organizationId: String!): TenantDetail!
+  platformTenantActions(filter: PlatformActionFilterInput, organization_id: String!): PlatformActionPage!
+  platformTenantHealth(organizationId: String!): [TenantHealthCheck!]!
+  platformTenantUsage(metric: String, organizationId: String!): [PlatformUsageRecord!]!
+  platformTenants(filter: PlatformTenantFilterInput): TenantListResult!
+  platformUsers: [PlatformUserListItem!]!
+  publicLookups: PublicLookups!
+  sampleQuestion(category_id: String): TheoryQuestion!
+  stkStatus(checkout_request_id: String!): StkStatus!
+  student(id: String!): StudentSummary!
+  students(branch_id: String, status: String): [StudentSummary!]!
+  tenantProfile: TenantProfile!
+  tenantSetupReadiness: TenantSetupReadiness!
+  theoryCategories: [TheoryCategory!]!
+  todaySchedule(branch_id: String): [LessonRow!]!
+  vehicles: [Vehicle!]!
+}
+
+input RecordManualPaymentInput {
+  amount_kes: String!
+  branch_id: String
+  enrollment_id: String!
+  external_reference: String
+  method: String!
+  notes: String
+}
+
+type ReferenceOption {
+  code: String!
+  name: String!
+}
+
+input RefreshInput {
+  refreshToken: String!
+}
+
+input RequestPasswordResetInput {
+  email: String!
+}
+
+input RescheduleLessonInput {
+  id: String!
+  scheduled_end: String!
+  scheduled_start: String!
+}
+
+input ResetPasswordInput {
+  password: String!
+  token: String!
+}
+
+input ResolvePlatformActionInput {
+  action_item_id: String!
+  expected_version: Int!
+  note: String!
+  resolution_code: String!
+}
+
+input SendDebtorReminderInput {
+  student_id: String!
+}
+
+input SnoozePlatformActionInput {
+  action_item_id: String!
+  expected_version: Int!
+  reason: String!
+  snoozed_until: String!
+}
+
+type StaffAuthPayload {
+  access_token: String!
+  expires_in: Int!
+  refresh_token: String!
+  token_type: String!
+  user: StaffUser!
+}
+
+input StaffLoginInput {
+  email: String!
+  password: String!
+  tenant_slug: String
+}
+
+type StaffUser {
+  email: String!
+  full_name: String!
+  id: String!
+  organization_id: String!
+  phone: String
+  role: String!
+  status: String!
+}
+
+type StkInitiateResult {
+  checkout_request_id: String
+  status: String!
+  transaction_id: String!
+}
+
+type StkStatus {
+  amount_kes: String!
+  checkout_request_id: String
+  completed_at: DateTime
+  enrollment_status: String
+  mpesa_receipt_number: String
+  result_desc: String
+  status: String!
+}
+
+type StudentPayer {
+  full_name: String!
+  phone: String
+  relationship: String!
+}
+
+input StudentPayerInput {
+  full_name: String!
+  phone: String
+  relationship: String
+}
+
+type StudentSummary {
+  balance_kes: String!
+  branch_id: String
+  course_id: String
+  full_name: String!
+  hours_logged: Float!
+  id: String!
+  installments: [Installment!]!
+  latest_enrollment_id: String
+  mock_avg: Int
+  national_id: String
+  paid_kes: String!
+  payers: [StudentPayer!]!
+  phone: String!
+  status: String!
+  total_fee_kes: String!
+}
+
+type StudyModeDetail {
+  code: String!
+  id: String!
+  is_active: Boolean!
+  name: String!
+  sort_order: Int!
+}
+
+type StudyModeLookup {
+  code: String!
+  id: String!
+  name: String!
+}
+
+type TenantBranding {
+  accent_color: String
+  certificate_template_url: String
+  custom_domain: String
+  favicon_url: String
+  invoice_template_url: String
+  logo_url: String
+  primary_color: String
+  public_apply_enabled: Boolean!
+  public_profile_enabled: Boolean!
+  receipt_template_url: String
+  secondary_color: String
+  subdomain: String
+}
+
+type TenantDetail {
+  organization: TenantRow!
+  owner: TenantOwnerInfo
+  subscription: TenantSubscriptionSummary
+}
+
+type TenantHealthCheck {
+  key: String!
+  label: String!
+  ok: Boolean!
+  reason: String
+}
+
+type TenantListResult {
+  items: [TenantRow!]!
+  page: Int!
+  pageSize: Int!
+  total: Int!
+  totalPages: Int!
+}
+
+type TenantOwnerInfo {
+  email: String!
+  full_name: String!
+  id: String!
+  phone: String
+}
+
+type TenantProfile {
+  branding: TenantBranding
+  country: String!
+  email: String
+  id: String!
+  kra_pin: String
+  legal_name: String
+  name: String!
+  primary_phone: String
+  settings: TenantSettings
+  subscription: TenantSubscription
+  timezone: String!
+}
+
+type TenantRow {
+  country: String!
+  created_at: DateTime!
+  custom_domain: String
+  email: String
+  id: String!
+  kra_pin: String
+  legal_name: String
+  name: String!
+  onboarding_status: String!
+  owner: TenantOwnerInfo
+  primary_phone: String
+  public_apply_enabled: Boolean!
+  public_profile_enabled: Boolean!
+  status: String!
+  subdomain: String
+  subscription: TenantSubscriptionSummary
+  suspended_at: DateTime
+}
+
+type TenantSettings {
+  allow_online_booking: Boolean!
+  booking_window_days: Int!
+  cancellation_cutoff_hours: Int!
+  default_lesson_duration_minutes: Int!
+  minimum_deposit_percent: String
+}
+
+type TenantSetupReadiness {
+  branch_complete: Boolean!
+  catalogue_complete: Boolean!
+  fleet_complete: Boolean!
+  incomplete_reason: String
+  payments_complete: Boolean!
+  profile_complete: Boolean!
+  public_page_ready: Boolean!
+  staff_complete: Boolean!
+}
+
+type TenantSubscription {
+  access_restricted: Boolean!
+  current_period_end: String
+  current_period_start: String
+  plan: TenantSubscriptionPlan
+  restriction_reason: String
+  status: String!
+}
+
+type TenantSubscriptionPlan {
+  code: String!
+  included_sms: Int!
+  max_branches: Int
+  max_instructors: Int
+  max_storage_mb: Int
+  max_students: Int
+  max_users: Int
+  max_vehicles: Int
+  name: String!
+  price_kes_monthly: String!
+}
+
+type TenantSubscriptionSummary {
+  access_restricted: Boolean!
+  current_period_end: String
+  current_period_start: String
+  id: String!
+  plan_code: String
+  plan_name: String
+  restricted_at: DateTime
+  restriction_reason: String
+  status: String!
+  trial_ends_at: DateTime
+}
+
+type TheoryCategory {
+  id: String!
+  name: String!
+  total: Int!
+}
+
+type TheoryOption {
+  id: String!
+  is_correct: Boolean!
+  text: String!
+}
+
+type TheoryQuestion {
+  category: String
+  explanation: String
+  id: String!
+  options: [TheoryOption!]!
+  question_text: String!
+}
+
+input UpdateApplicationStatusInput {
+  id: String!
+  status: String!
+}
+
+input UpdateBranchInput {
+  county: String
+  id: String!
+  name: String!
+}
+
+input UpdateCourseInput {
+  default_fee_kes: String
+  duration_days: Float
+  external_code: String
+  id: String!
+  is_active: Boolean
+  minimum_deposit_percent: String
+  name: String
+  ntsa_class: String
+  required_practical_hours: Float
+  required_theory_hours: Float
+}
+
+input UpdateDrivingCategoryInput {
+  code: String
+  course_id: String
+  id: String!
+  is_active: Boolean
+  name: String
+  sort_order: Float
+}
+
+input UpdateDrivingStageInput {
+  age_limit_years: Float
+  code: String
+  default_fee_kes: String
+  extra_charges_kes: String
+  id: String!
+  is_active: Boolean
+  name: String
+  prerequisite_stage_code: String
+  required_experience_years: Float
+  sort_order: Float
+}
+
+input UpdateInstructorInput {
+  email: String
+  full_name: String
+  id: String!
+  is_active: Boolean
+  ntsa_badge_expiry: String
+  ntsa_badge_number: String
+  phone: String
+  staff_user_id: String
+}
+
+input UpdateLeadStatusInput {
+  id: String!
+  status: String!
+}
+
+input UpdateLessonStatusInput {
+  id: String!
+  notes: String
+}
+
+input UpdateMpesaConfigInput {
+  callback_url: String
+  consumer_key: String
+  consumer_secret: String
+  environment: String!
+  is_active: Boolean!
+  passkey: String
+  shortcode: String
+}
+
+input UpdatePlanInput {
+  code: String
+  features: String
+  id: String!
+  included_sms: Float
+  is_active: Boolean
+  max_branches: Int
+  max_instructors: Int
+  max_storage_mb: Int
+  max_students: Int
+  max_users: Int
+  max_vehicles: Int
+  name: String
+  price_kes_monthly: String
+}
+
+input UpdateProductCategoryInput {
+  id: String!
+  is_active: Boolean
+  name: String
+  product_type: String
+  sort_order: Float
+}
+
+input UpdateStudyModeInput {
+  code: String
+  id: String!
+  is_active: Boolean
+  name: String
+  sort_order: Float
+}
+
+input UpdateTenantProfileInput {
+  email: String
+  kra_pin: String
+  legal_name: String
+  logo_url: String
+  name: String
+  primary_phone: String
+}
+
+input UpdateTenantPublishingInput {
+  public_apply_enabled: Boolean
+  public_profile_enabled: Boolean
+}
+
+input UpdateVehicleInput {
+  id: String!
+  inspection_expiry: String
+  insurance_expiry: String
+  make: String
+  model: String
+  registration_number: String
+  status: String
+  transmission: String
+  year: Float
+}
+
+type Vehicle {
+  branch_id: String
+  cost_per_km_kes: String
+  id: String!
+  inspection_expiry: String
+  make: String
+  model: String
+  registration_number: String!
+  revenue_kes: String
+  status: String!
+  utilization: Float
+}
